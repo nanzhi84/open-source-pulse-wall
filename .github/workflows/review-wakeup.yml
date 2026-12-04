@@ -16,4 +16,9 @@ jobs:
       contents: read
     steps:
       - name: Notify auto-merge queue of review state change
-        run: echo "Review ${{ github.event.action }} (${{ github.event.review.state }}) on PR #${{ github.event.pull_request.number }}"
+        env:
+          REVIEW_ACTION: ${{ github.event.action }}
+          REVIEW_STATE: ${{ github.event.review.state }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          echo "Review ${REVIEW_ACTION} (${REVIEW_STATE}) on PR #${PR_NUMBER}"
